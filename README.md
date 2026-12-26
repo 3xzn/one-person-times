@@ -8,6 +8,7 @@
 
 **你挑信源，定选稿的尺度。AI 负责读稿、归并和撰写。版面昼夜更新，每条消息有自己的 24 小时。**
 
+[![v0.8.0](https://img.shields.io/badge/version-0.8.0-a8322a)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-33332e)](requirements.txt)
 [![SQLite](https://img.shields.io/badge/storage-SQLite-665744)](app/gazette/db.py)
 [![MITNC-1.1](https://img.shields.io/badge/license-MITNC--1.1-a8322a)](LICENSE)

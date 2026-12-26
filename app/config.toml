@@ -20,7 +20,7 @@ max_extractions_per_round = 30   # 单轮正文抽取上限
 max_video_enrich_per_round = 1   # 单轮最多处理几条新视频（下载+ASR+抽帧+vision）
 max_items_per_source = 30      # 单源单轮最多取几条
 lookback_hours = 24            # 首次抓取只收这段时间内的条目
-user_agent = "GazetteBot/0.1 (personal news digest)"
+user_agent = "GazetteBot/0.8.0 (personal news digest)"
 request_timeout_s = 25
 
 [llm]
