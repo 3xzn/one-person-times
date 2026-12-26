@@ -1,0 +1,51 @@
+# 一人时报 · 运行配置
+
+[general]
+title = "一人时报"
+timezone = "Asia/Shanghai"
+refresh_seconds = 600          # 页面自动刷新 + 每轮间隔
+retention_hours = 24           # 满 24 小时硬移出
+score_threshold = 6            # 低于此分不进版面
+write_threshold = 7            # 达到此分才写全文
+max_judges_per_round = 6       # 单轮判分上限（防成本尖峰）
+max_writes_per_round = 4       # 单轮写稿上限
+max_rewrites_per_round = 2     # 同事件有新进展时改写上限
+max_judges_per_day = 30
+max_writes_per_day = 10
+max_cost_usd_per_day = 0.50  # 估算值，单次请求可能超出预算
+max_plugin_events_on_page = 60  # 插件副刊页最多显示多少条 GitHub / npm 条目
+up_page_days = 7                # UP 区观察窗口（天）
+board_blocked_keywords = []
+max_extractions_per_round = 30   # 单轮正文抽取上限
+max_video_enrich_per_round = 1   # 单轮最多处理几条新视频（下载+ASR+抽帧+vision）
+max_items_per_source = 30      # 单源单轮最多取几条
+lookback_hours = 24            # 首次抓取只收这段时间内的条目
+user_agent = "GazetteBot/0.1 (personal news digest)"
+request_timeout_s = 25
+
+[llm]
+base_url = "https://api.deepseek.com"
+model = "deepseek-flash"
+reasoning_effort = "low"       # low / high / max
+temperature = 0.3
+judge_max_tokens = 1350        # 试验值，保留 low，给导语和 JSON 留空间
+judge_retry_max_tokens = 1800
+judge_skip_empty_replays = true # 空回复耗尽预算时直接走判分层重试
+vision_effort = "none"
+deai_effort = "none"           # 只作用于检测后的最小改稿
+write_max_tokens = 6000         # 上限只管天花板，不按预留计费；4000 时第四段常被 reasoning 挤掉
+timeout_s = 120
+price_input_per_mtok = 0.30    # USD / 1M 输入（缓存未命中，峰时价）
+price_input_cache_hit_per_mtok = 0.006  # USD / 1M 输入（缓存命中，峰时价，是未命中的 1/50）
+price_output_per_mtok = 1.20   # USD / 1M 输出（峰时价）
+peak_hours_utc = "01-04,06-10"  # 工作日（UTC）峰时；其余时段与周末按谷时价
+offpeak_factor = 0.5            # 谷时折扣系数
+usd_cny = 7.2                  # 成本展示折算汇率（人民币/美元），2026-12-10 取 7.2
+price_note = "示例价格，使用前按模型供应商的费率调整"
+
+[paths]
+data_dir = "runtime"
+site_dir = "runtime/site"
+log_dir = "runtime/logs"
+tmp_dir = "runtime/tmp"
+asr_model_dir = ""

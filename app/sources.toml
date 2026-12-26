@@ -1,0 +1,27 @@
+# 复制为 sources.local.toml 或用 tools/sources_admin.py 管理个人订阅。
+[[sources]]
+name = "arXiv · AI"
+type = "arxiv"
+query = "cat:cs.AI"
+domain = "AI 与科技"
+track = "thought"
+lookback_hours = 96
+max_items = 5
+
+[[sources]]
+name = "Python Blog"
+type = "rss"
+url = "https://blog.python.org/feeds/posts/default"
+domain = "AI 与科技"
+track = "event"
+lookback_hours = 168
+max_items = 3
+
+[[sources]]
+name = "GitHub · Python"
+type = "github_search"
+query = "topic:python+stars:>500"
+domain = "AI 与科技"
+track = "tool"
+max_items = 3
+enabled = false

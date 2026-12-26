@@ -1,0 +1,21 @@
+[Unit]
+Description=Gazette round (fetch, judge, write, render)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=gazette
+Group=gazette
+WorkingDirectory=/srv/gazette/app
+Environment=GAZETTE_HOME=/srv/gazette
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/gazette/env
+ExecStart=/srv/gazette/venv/bin/python -m gazette.cli round
+TimeoutStartSec=1800
+Nice=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/gazette/runtime
+Environment=PYTHONDONTWRITEBYTECODE=1
